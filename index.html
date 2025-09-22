@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Fish Market</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AOS CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0d1b2a, #1b263b, #415a77);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    html,body{
+        overflow-x: hidden;
+    }
+    .navbar-brand {
+  color: cyan !important;
+  text-shadow: 0 0 10px cyan, 0 0 20px #00aaff;
+}
+
+.nav-link {
+  color: #fff !important;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: cyan !important;
+  text-shadow: 0 0 8px cyan;
+}
+
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: url('images/contact.jpg') no-repeat center/cover;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      text-shadow: 0 0 20px cyan, 0 0 40px blue;
+    }
+
+    .aura {
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(0,255,255,0.6), transparent);
+      border-radius: 50%;
+      position: absolute;
+      animation: aura 6s infinite alternate ease-in-out;
+      z-index: 1;
+    }
+
+    @keyframes aura {
+      0% { transform: scale(1) translate(0,0); opacity: 0.6; }
+      100% { transform: scale(1.3) translate(30px, -30px); opacity: 0.3; }
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin-bottom: 40px;
+      text-align: center;
+      text-shadow: 0 0 15px cyan;
+    }
+
+    .fish-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .fish-card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 0 20px cyan;
+    }
+
+    .fish-card img {
+      border-radius: 15px;
+      margin-bottom: 15px;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    /* CONTACT */
+    .contact-form input, .contact-form textarea {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+    }
+
+    .contact-form input::placeholder, .contact-form textarea::placeholder {
+      color: #ddd;
+    }
+
+    .btn-custom {
+      background: cyan;
+      border: none;
+      color: #000;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-custom:hover {
+      background: #00aaff;
+      color: #fff;
+    }
+  /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.7);
+      margin-top: 50px;
+    }
+    /* MEDIA QUERIES */
+    @media (max-width: 450px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .hero p {
+        font-size: 0.9rem;
+      }
+      .section-title {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background: rgba(0,0,0,0.5); backdrop-filter: blur(10px);">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-cyan" href="index.html">Aura Fish Market</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="products.html">Fresh Catch</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#why">Why Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#testimonials">Testimonials</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <!-- HERO -->
+  <section class="hero d-flex align-items-center">
+    <div class="aura"></div>
+    <div class="hero-content" data-aos="fade-up">
+      <h1>Fresh From the Sea</h1>
+      <p>Experience the best fish market with live cutting & aura freshness</p>
+      <a href="#catch" class="btn btn-custom mt-3">Explore Our Catch</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">About Us</h2>
+      <p class="text-center" data-aos="fade-up">
+        Aura Fish Market brings you the freshest catch every day, straight from the sea. Our expert cutters ensure your fish is prepared with precision and care.
+      </p>
+    </div>
+  </section>
+
+  <!-- FRESH CATCH -->
+  <section id="catch">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Today's Fresh Catch</h2>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="zoom-in">
+          <div class="fish-card">
+            <img src="images/salmon.webp" alt="Fish">
+            <h4>Salmon</h4>
+            <p>Freshly cut & packed for you.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+          <div class="fish-card">
+            <img src="images/tuna.jpg" alt="Fish">
+            <h4>Tuna</h4>
+            <p>Rich taste, perfect for sushi & steaks.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="400">
+          <div class="fish-card">
+            <img src="images/saridn.jpg" alt="Fish">
+            <h4>Sardines</h4>
+            <p>Small, tasty & healthy choice.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section id="why">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Why Choose Us?</h2>
+      <div class="row text-center g-4">
+        <div class="col-md-4" data-aos="flip-left">
+          <h4>🌊 Fresh from Sea</h4>
+          <p>Directly sourced every morning.</p>
+        </div>
+        <div class="col-md-4" data-aos="flip-left" data-aos-delay="200">
+          <h4>🔪 Expert Cutting</h4>
+          <p>Professional fish cutters ensure quality.</p>
+        </div>
+        <div class="col-md-4" data-aos="flip-left" data-aos-delay="400">
+          <h4>✨ Aura Freshness</h4>
+          <p>Our fish is aura-cleaned & preserved.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Happy Customers</h2>
+      <div class="row g-4">
+        <div class="col-md-6" data-aos="fade-right">
+          <div class="fish-card">
+            <p>"Best fish I’ve ever had! The cutting is professional and clean."</p>
+            <h6>- Ravi Kumar</h6>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-left">
+          <div class="fish-card">
+            <p>"Super fresh and the aura vibe of the market is unique."</p>
+            <h6>- Priya Sharma</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Contact Us</h2>
+      <div class="row">
+        <div class="col-md-6" data-aos="fade-right">
+          <form class="contact-form">
+            <input type="text" class="form-control mb-3" placeholder="Your Name">
+            <input type="email" class="form-control mb-3" placeholder="Your Email">
+            <textarea class="form-control mb-3" rows="4" placeholder="Your Message"></textarea>
+            <button type="submit" class="btn btn-custom">Send Message</button>
+          </form>
+        </div>
+        <div class="col-md-6" data-aos="fade-left">
+         
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.502849256326!2d106.700423!3d10.776889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317529292dfc85b7%3A0xa274ef6db098dfb5!2sFish%20Market!5e0!3m2!1sen!2sin!4v1601302342429!5m2!1sen!2sin" width="100%" height="350" style="border:0;" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Aura Fish Market | Freshness with Aura</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1200 });
+  </script>
+</body>
+</html>
